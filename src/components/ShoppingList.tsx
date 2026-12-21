@@ -27,7 +27,9 @@ export const ShoppingList = () => {
     );
   };
 
-	const hasBought = shoppingList.some(item => item.bought);
+  const hasBought = shoppingList.some((item) => item.bought);
+
+  const allBought = shoppingList.every((item) => item.bought);
 
   return (
     <div>
@@ -43,7 +45,8 @@ export const ShoppingList = () => {
           </li>
         ))}
       </ul>
-			{hasBought && 'Уже что-то куплено'}
+      {hasBought && <p>"Уже что-то куплено"</p>}
+      {allBought && <p>"Все куплено! ☺️"</p>}
     </div>
   );
 };
