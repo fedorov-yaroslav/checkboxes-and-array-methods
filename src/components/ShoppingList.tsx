@@ -27,6 +27,8 @@ export const ShoppingList = () => {
     );
   };
 
+	const hasBought = shoppingList.some(item => item.bought);
+
   return (
     <div>
       <ul>
@@ -41,6 +43,7 @@ export const ShoppingList = () => {
           </li>
         ))}
       </ul>
+			{hasBought && 'Уже что-то куплено'}
     </div>
   );
 };
