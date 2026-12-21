@@ -1,0 +1,46 @@
+import { useState } from "react";
+
+export const ShoppingList = () => {
+  const [shoppingList, setShoppingList] = useState([
+    {
+      id: crypto.randomUUID(),
+      title: "Хлеб",
+      bought: false,
+    },
+    {
+      id: crypto.randomUUID(),
+      title: "Молоко",
+      bought: false,
+    },
+    {
+      id: crypto.randomUUID(),
+      title: "Яйца",
+      bought: false,
+    },
+  ]);
+
+  const togglePurchase = (id: string) => {
+    setShoppingList((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, bought: !item.bought } : item,
+      ),
+    );
+  };
+
+  return (
+    <div>
+      <ul>
+        {shoppingList.map((item) => (
+          <li key={item.id}>
+            <input
+              type="checkbox"
+              checked={item.bought}
+              onChange={() => togglePurchase(item.id)}
+            />
+            {item.title}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
