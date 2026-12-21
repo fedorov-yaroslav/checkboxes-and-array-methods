@@ -31,6 +31,8 @@ export const ShoppingList = () => {
 
   const allBought = shoppingList.every((item) => item.bought);
 
+  const remainingItems = shoppingList.filter((item) => item.bought === false);
+
   return (
     <div>
       <ul>
@@ -46,6 +48,9 @@ export const ShoppingList = () => {
         ))}
       </ul>
       {hasBought && <p>"Уже что-то куплено"</p>}
+      {remainingItems.length > 0 && (
+        <p>Осталось купить: {remainingItems.length}</p>
+      )}
       {allBought && <p>"Все куплено! ☺️"</p>}
     </div>
   );
