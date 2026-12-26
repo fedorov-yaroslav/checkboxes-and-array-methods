@@ -1,9 +1,9 @@
-import { ShoppingList } from "./components/ShoppingList";
+import { DeliveryLog } from './components/DeliveryLog'
 
 function App() {
   return (
     <>
-      <ShoppingList />
+      <DeliveryLog />
     </>
   );
 }
