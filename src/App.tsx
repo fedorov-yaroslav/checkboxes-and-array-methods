@@ -1,9 +1,9 @@
-import { DeliveryLog } from './components/DeliveryLog'
+import { HabitTracker } from "./components/HabitTracker";
 
 function App() {
   return (
     <>
-      <DeliveryLog />
+      <HabitTracker />
     </>
   );
 }
