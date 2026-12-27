@@ -96,6 +96,10 @@ export const HabitTracker = () => {
       ? habits
       : habits.filter((habit) => habit.category === selectedCategory);
 
+  const longHabit = habits.find((habit) => habit.streak > 10)?.title;
+
+  const hasStudyCategory = uniqueCategories.includes("Учеба");
+
   return (
     <div>
       <h3>Выбор категории:</h3>
@@ -164,6 +168,10 @@ export const HabitTracker = () => {
         Добавить +1 к серии у выполненных привычек
       </button>
       <p>Список уникальных категорий: {uniqueCategories.join(", ")}</p>
+      <p>Длинная привычка: {longHabit ? longHabit : "Не найдено"}</p>
+      <p>
+        {hasStudyCategory ? 'Есть категория "Учеба"' : 'Категории "Учеба" нет'}
+      </p>
     </div>
   );
 };
