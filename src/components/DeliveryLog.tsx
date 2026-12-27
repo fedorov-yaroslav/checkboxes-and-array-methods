@@ -40,7 +40,19 @@ export const DeliveryLog = () => {
         Поездка на юг:{" "}
         {deliveries.find((delivery) => delivery.district === "Юг")?.payout}
       </p>
-      <p>{}</p>
+      <p>
+        {deliveries.some((delivery) => delivery.distanceKm >= 7)
+          ? "Была поездка длиннее 7 км"
+          : "Поздки длиннее 7км не было"}
+      </p>
+      <p>Каждая поздка стоила больше 150?</p>
+      <p>
+        {deliveries.every((delivery) => delivery.payout > 150) ? "Да" : "Нет"}
+      </p>
+      <p>
+        Индекс первой поездки в дождь:{" "}
+        {deliveries.findIndex((delivery) => delivery.isRain === true) + 1}
+      </p>
     </>
   );
 };
