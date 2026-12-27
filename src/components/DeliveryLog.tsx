@@ -18,6 +18,16 @@ const INITIAL_DELIVERIES: Delivery[] = [
 
 export const DeliveryLog = () => {
   const [deliveries, setDeliveries] = useState<Delivery[]>(INITIAL_DELIVERIES);
+
+  const firstRainIndex =
+    deliveries.findIndex((delivery) => delivery.isRain === true) + 1;
+
+  const districts = deliveries.map((delivery) => delivery.district);
+
+  const uniqueDistricts = Array.from(new Set(districts));
+
+  const sortedDeliveries = deliveries.toSorted((a, b) => b.payout - a.payout);
+
   return (
     <>
       <ul>
@@ -41,7 +51,7 @@ export const DeliveryLog = () => {
         {deliveries.find((delivery) => delivery.district === "Юг")?.payout}
       </p>
       <p>
-        {deliveries.some((delivery) => delivery.distanceKm >= 7)
+        {deliveries.some((delivery) => delivery.distanceKm > 7)
           ? "Была поездка длиннее 7 км"
           : "Поздки длиннее 7км не было"}
       </p>
@@ -50,9 +60,26 @@ export const DeliveryLog = () => {
         {deliveries.every((delivery) => delivery.payout > 150) ? "Да" : "Нет"}
       </p>
       <p>
-        Индекс первой поездки в дождь:{" "}
-        {deliveries.findIndex((delivery) => delivery.isRain === true) + 1}
+        {firstRainIndex
+          ? "Индекс первой поездки в дождь:" + firstRainIndex
+          : "Нет поездок в дождь"}
       </p>
+      <p>Список уникальных районов: {uniqueDistricts.join(", ")}</p>
+      <p>
+        Наибольший доход: {sortedDeliveries[0]?.payout}/Район:{" "}
+        {sortedDeliveries[0]?.district}
+      </p>
+      <p>Самые выгодные 3 поездки:</p>
+      <ul>
+        {sortedDeliveries.slice(0, 3).map((delivery) => (
+          <li key={delivery.id}>
+            <p>Доход: {delivery.payout}</p>
+            <p>Район: {delivery.district}</p>
+            <p>Дистанция: {delivery.distanceKm}</p>
+            <p>{delivery.isRain ? "Был дождь" : "Дождя не было"}</p>
+          </li>
+        ))}
+      </ul>
     </>
   );
 };
