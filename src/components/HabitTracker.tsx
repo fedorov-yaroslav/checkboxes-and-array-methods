@@ -8,7 +8,7 @@ interface Habit {
   category: string;
 }
 
-const INITIAL_HABITS = [
+const INITIAL_HABITS: Habit[] = [
   {
     id: crypto.randomUUID(),
     title: "Заправить кровать",
@@ -55,6 +55,7 @@ const INITIAL_HABITS = [
 
 export const HabitTracker = () => {
   const [habits, setHabits] = useState<Habit[]>(INITIAL_HABITS);
+  const [selectedCategory, setSelectedCategory] = useState("Все");
 
   const toggleCompleted = (idToToggle: string) => {
     setHabits(
@@ -90,13 +91,35 @@ export const HabitTracker = () => {
 
   const longStreak = habits.some((habit) => habit.streak > 30);
 
+  const filteredHabits =
+    selectedCategory === "Все"
+      ? habits
+      : habits.filter((habit) => habit.category === selectedCategory);
+
   return (
-    <>
+    <div>
+      <h3>Выбор категории:</h3>
+      <button
+        onClick={() => setSelectedCategory("Все")}
+        disabled={selectedCategory === "Все"}
+      >
+        Все
+      </button>
+      {uniqueCategories.map((category) => (
+        <button
+          key={category}
+          onClick={() => setSelectedCategory(category)}
+          disabled={selectedCategory === category}
+        >
+          {category}
+        </button>
+      ))}
+      <hr />
       <button onClick={clearCompletedAll}>
         Сброс выполнения всех привычек
       </button>
       <ul>
-        {habits.map((habit) => (
+        {filteredHabits.map((habit) => (
           <li key={habit.id}>
             <h2>{habit.title}</h2>
             <input
@@ -141,6 +164,6 @@ export const HabitTracker = () => {
         Добавить +1 к серии у выполненных привычек
       </button>
       <p>Список уникальных категорий: {uniqueCategories.join(", ")}</p>
-    </>
+    </div>
   );
 };
