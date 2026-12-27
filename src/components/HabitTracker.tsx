@@ -66,8 +66,35 @@ export const HabitTracker = () => {
     );
   };
 
+  const deleteHabit = (id: string) => {
+    setHabits(habits.filter((habit) => habit.id !== id));
+  };
+
+  const clearCompletedAll = () => {
+    setHabits(habits.map((habit) => ({ ...habit, isCompleted: false })));
+  };
+
+  const addStreakToCompleted = () => {
+    setHabits((prev) =>
+      prev.map((habit) =>
+        habit.isCompleted === true
+          ? { ...habit, streak: habit.streak + 1 }
+          : habit,
+      ),
+    );
+  };
+
+  const uniqueCategories = Array.from(
+    new Set(habits.map((habit) => habit.category)),
+  );
+
+  const longStreak = habits.some((habit) => habit.streak > 30);
+
   return (
     <>
+      <button onClick={clearCompletedAll}>
+        Сброс выполнения всех привычек
+      </button>
       <ul>
         {habits.map((habit) => (
           <li key={habit.id}>
@@ -79,10 +106,41 @@ export const HabitTracker = () => {
             />
             <p>Категория: {habit.category}</p>
             <p>Дней подряд: {habit.streak}</p>
+            <button onClick={() => deleteHabit(habit.id)}>Удалить</button>
           </li>
         ))}
       </ul>
-      <p>Выполнено: {habits.filter((habit) => habit.isCompleted === true).length} из {habits.length}</p>
+      <p>
+        Выполнено: {habits.filter((habit) => habit.isCompleted === true).length}{" "}
+        из {habits.length}
+      </p>
+      <p>
+        Общая сумма дней подряд:{" "}
+        {habits.reduce((acc, cur) => acc + cur.streak, 0)}
+      </p>
+      <p>{longStreak ? "Есть долгая привычка!" : "Долгих привычек пока нет"}</p>
+      <p>
+        Привычки из категории "Здоровье":{" "}
+        {habits
+          .filter((habit) => habit.category === "Здоровье")
+          .map((habit) => habit.title)
+          .join(", ")}
+      </p>
+      <p>
+        Невыполненные привычки:{" "}
+        {habits
+          .filter((habit) => habit.isCompleted === false)
+          .map((habit) => habit.title)
+          .join(", ")}
+      </p>
+      <p>
+        Ваша лучшая привычка:{" "}
+        {habits.toSorted((a, b) => b.streak - a.streak)[0]?.title}
+      </p>
+      <button onClick={addStreakToCompleted}>
+        Добавить +1 к серии у выполненных привычек
+      </button>
+      <p>Список уникальных категорий: {uniqueCategories.join(", ")}</p>
     </>
   );
 };
