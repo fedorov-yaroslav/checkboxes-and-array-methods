@@ -1,9 +1,9 @@
-import { HabitTracker } from "./components/HabitTracker";
+import { GameList } from "./components/GameList";
 
 function App() {
   return (
     <>
-      <HabitTracker />
+      <GameList />
     </>
   );
 }
